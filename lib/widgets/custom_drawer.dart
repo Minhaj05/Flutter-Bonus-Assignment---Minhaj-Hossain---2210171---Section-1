@@ -1,3 +1,5 @@
+import 'package:aut_cse464_class_project/screens/add_students_page.dart';
+import 'package:aut_cse464_class_project/screens/firebase_student_list_page.dart';
 import 'package:flutter/material.dart';
 
 class CustomDrawer extends StatelessWidget {
@@ -12,23 +14,53 @@ class CustomDrawer extends StatelessWidget {
             color: Colors.pink,
             height: 120,
             width: double.infinity,
+            alignment: Alignment.bottomLeft,
+            padding: const EdgeInsets.all(16),
+            child: const Text(
+              "CSE464 Student Manager",
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ),
-
-          SizedBox(height: 20,),
-
+          const SizedBox(height: 10),
           ListTile(
-            leading: Icon(Icons.settings),
-            title: Text("Settings"),
-            onTap: (){},
-            // trailing: ,
+            leading: const Icon(Icons.cloud, color: Colors.pink),
+            title: const Text("Firebase Student List"),
+            onTap: () {
+              Navigator.of(context).pop();
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const FirebaseStudentListPage(),
+                ),
+              );
+            },
           ),
           ListTile(
-            leading: Icon(Icons.close),
-            title: Text("Close Drawer"),
-            onTap: (){
+            leading: const Icon(Icons.person_add, color: Colors.pink),
+            title: const Text("Add Student"),
+            onTap: () {
+              Navigator.of(context).pop();
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const AddStudentsPage(),
+                ),
+              );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.settings),
+            title: const Text("Settings"),
+            onTap: () {},
+          ),
+          ListTile(
+            leading: const Icon(Icons.close),
+            title: const Text("Close Drawer"),
+            onTap: () {
               Navigator.of(context).pop();
             },
-            // trailing: ,
           ),
         ],
       ),

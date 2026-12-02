@@ -1,1 +1,34 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"aut-class-project-2026","appId":"1:430769633377:android:47c74424abd690cd8ad220","fileOutput":"android/app/google-services.json"}},"ios":{"default":{"projectId":"aut-class-project-2026","appId":"1:430769633377:ios:7254c0aaa8e019db8ad220","uploadDebugSymbols":false,"fileOutput":"ios/Runner/GoogleService-Info.plist"}},"dart":{"lib/firebase_options.dart":{"projectId":"aut-class-project-2026","configurations":{"android":"1:430769633377:android:47c74424abd690cd8ad220","ios":"1:430769633377:ios:7254c0aaa8e019db8ad220","web":"1:430769633377:web:0ccf2a9ed88445018ad220"}}}}}}
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "cse464-bonus-minhaj-2210171",
+          "appId": "1:462869474453:android:81b8786a02d630b05fbf9c",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "cse464-bonus-minhaj-2210171",
+          "appId": "1:462869474453:ios:b8d6b40dc999255d5fbf9c",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "cse464-bonus-minhaj-2210171",
+          "configurations": {
+            "android": "1:462869474453:android:81b8786a02d630b05fbf9c",
+            "ios": "1:462869474453:ios:b8d6b40dc999255d5fbf9c",
+            "web": "1:462869474453:web:d0095be5137b98935fbf9c"
+          }
+        }
+      }
+    }
+  }
+}
