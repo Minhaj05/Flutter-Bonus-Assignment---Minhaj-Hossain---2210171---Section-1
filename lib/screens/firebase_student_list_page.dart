@@ -6,12 +6,31 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class FirebaseStudentListPage extends StatelessWidget {
+class FirebaseStudentListPage extends StatefulWidget {
   const FirebaseStudentListPage({super.key});
+
+  @override
+  State<FirebaseStudentListPage> createState() =>
+      _FirebaseStudentListPageState();
+}
+
+class _FirebaseStudentListPageState extends State<FirebaseStudentListPage> {
+  late final StudentManagementProvider _studentProvider;
+  late final Stream<QuerySnapshot<Map<String, dynamic>>> _studentsStream;
+
+  @override
+  void initState() {
+    super.initState();
+    _studentProvider = Provider.of<StudentManagementProvider>(
+      context,
+      listen: false,
+    );
+    // Cache stream in initState so parent rebuilds never flicker StreamBuilder.
+    _studentsStream = _studentProvider.studentsSnapshotStream;
+  }
 
   Future<void> _confirmDelete(
     BuildContext context,
-    StudentManagementProvider provider,
     StudentModel student,
   ) async {
     final docId = student.docId;
@@ -46,7 +65,7 @@ class FirebaseStudentListPage extends StatelessWidget {
     if (shouldDelete != true || !context.mounted) return;
 
     try {
-      await provider.deleteStudent(docId: docId);
+      await _studentProvider.deleteStudent(docId: docId);
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('${student.name} deleted from Firebase')),
@@ -72,11 +91,6 @@ class FirebaseStudentListPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final studentProvider = Provider.of<StudentManagementProvider>(
-      context,
-      listen: false,
-    );
-
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.pink,
@@ -89,7 +103,7 @@ class FirebaseStudentListPage extends StatelessWidget {
         child: const Icon(Icons.add, color: Colors.white),
       ),
       body: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-        stream: studentProvider.studentsSnapshotStream,
+        stream: _studentsStream,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
             return Center(
@@ -119,7 +133,10 @@ class FirebaseStudentListPage extends StatelessWidget {
             );
           }
 
-          final students = docs.map(StudentModel.fromFirestore).toList();
+          final students = docs.map(StudentModel.fromFirestore).toList()
+            ..sort(
+              (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
+            );
 
           return ListView.builder(
             padding: const EdgeInsets.all(10),
@@ -129,8 +146,7 @@ class FirebaseStudentListPage extends StatelessWidget {
               return StudentCard(
                 student: student,
                 onEdit: () => _openAddEditPage(context, student: student),
-                onDelete: () =>
-                    _confirmDelete(context, studentProvider, student),
+                onDelete: () => _confirmDelete(context, student),
               );
             },
           );

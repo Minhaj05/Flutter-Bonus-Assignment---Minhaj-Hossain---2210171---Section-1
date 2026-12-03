@@ -175,7 +175,7 @@ class _AddStudentsPageState extends State<AddStudentsPage> {
                   if (trimmed.isEmpty || int.tryParse(trimmed) == null) {
                     return "Enter a valid id";
                   }
-                  if (trimmed.length != 7) {
+                  if (!RegExp(r'^\d{7}$').hasMatch(trimmed)) {
                     return "Id must be 7 digits";
                   }
                   return null;

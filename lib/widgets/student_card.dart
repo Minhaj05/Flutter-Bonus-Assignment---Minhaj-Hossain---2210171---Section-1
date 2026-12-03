@@ -19,6 +19,10 @@ class StudentCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final trimmedName = student.name.trim();
     final initial = trimmedName.isNotEmpty ? trimmedName[0].toUpperCase() : '?';
+    final displayName = trimmedName.isNotEmpty ? trimmedName : 'Unnamed Student';
+    final department = student.department.trim().isNotEmpty
+        ? student.department.trim()
+        : 'N/A';
 
     return Card(
       elevation: 4,
@@ -26,11 +30,13 @@ class StudentCard extends StatelessWidget {
       child: ListTile(
         onTap: onTap ?? onEdit,
         title: Text(
-          student.name,
+          displayName,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: const TextStyle(fontWeight: FontWeight.w600),
         ),
         subtitle: Text(
-          "${student.department} • ID: ${student.id} • CGPA: ${student.cgpa.toStringAsFixed(2)}",
+          "$department • ID: ${student.id} • CGPA: ${student.cgpa.toStringAsFixed(2)}",
         ),
         leading: CircleAvatar(
           backgroundColor: Colors.pink,

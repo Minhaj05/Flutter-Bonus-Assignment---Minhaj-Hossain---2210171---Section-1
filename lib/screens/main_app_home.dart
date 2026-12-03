@@ -102,25 +102,37 @@ class _MainAppHomeState extends State<MainAppHome> {
             ),
 
             // NET IMAGE----------------
-            Row(
-              children: [
-                Container(
-                  height: 200,
-                  width: 160,
-                  color: Colors.amber,
-                  child: Image.network(AppConstant.natureImage),
-                ),
-                const Spacer(),
-                Container(
-                  height: 200,
-                  width: 170,
-                  color: Colors.pink,
-                  child: Image.asset(
-                    AppConstant.appNatureImage,
-                    fit: BoxFit.cover,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Container(
+                      height: 200,
+                      color: Colors.amber,
+                      child: Image.network(
+                        AppConstant.natureImage,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) =>
+                            const Center(
+                              child: Icon(Icons.image_not_supported),
+                            ),
+                      ),
+                    ),
                   ),
-                ),
-              ],
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Container(
+                      height: 200,
+                      color: Colors.pink,
+                      child: Image.asset(
+                        AppConstant.appNatureImage,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
 
             // ---------------------- Action Buttons

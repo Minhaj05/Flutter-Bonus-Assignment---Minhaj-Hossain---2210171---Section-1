@@ -11,10 +11,10 @@ class _CounterPageState extends State<CounterPage> {
   
   int count = 0;
 
-  void increaseCount(){
+  void increaseCount() {
     setState(() {
       count++;
-      print(count);
+      debugPrint(count.toString());
     });
   }
   
@@ -37,7 +37,7 @@ class _CounterPageState extends State<CounterPage> {
         child: Icon(Icons.add, color: Colors.white),
       ),
 
-      body: Container(
+      body: SizedBox(
         width: double.infinity,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

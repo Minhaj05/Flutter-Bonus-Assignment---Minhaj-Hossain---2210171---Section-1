@@ -67,6 +67,33 @@ class _StudentListPageState extends State<StudentListPage> {
               studentManagementProvider.studentList.isEmpty) {
             return const Center(child: CircularProgressIndicator());
           }
+          if (studentManagementProvider.studentList.isEmpty &&
+              studentManagementProvider.errorMessage != null) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'Failed to load students: ${studentManagementProvider.errorMessage}',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.red),
+                    ),
+                    const SizedBox(height: 12),
+                    ElevatedButton(
+                      onPressed: () {
+                        studentManagementProvider.fetchStudents().catchError(
+                          (_) {},
+                        );
+                      },
+                      child: const Text('Retry'),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }
           if (studentManagementProvider.studentList.isEmpty) {
             return const Center(child: Text("No students loaded yet."));
           }
