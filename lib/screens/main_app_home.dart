@@ -112,7 +112,6 @@ class _MainAppHomeState extends State<MainAppHome> {
                       color: Colors.amber,
                       child: Image.network(
                         AppConstant.natureImage,
-                        fit: BoxFit.cover,
                         errorBuilder: (context, error, stackTrace) =>
                             const Center(
                               child: Icon(Icons.image_not_supported),
@@ -137,14 +136,11 @@ class _MainAppHomeState extends State<MainAppHome> {
 
             // ---------------------- Action Buttons
             const SizedBox(height: 20),
-            Wrap(
-              spacing: 12,
-              runSpacing: 10,
-              alignment: WrapAlignment.center,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                ElevatedButton.icon(
-                  onPressed: goToFirebaseStudentListPage,
-                  icon: const Icon(Icons.cloud),
+                ElevatedButton(
+                  onPressed: goToStudentListPage,
                   style: ElevatedButton.styleFrom(
                     foregroundColor: Colors.white,
                     backgroundColor: Colors.pink,
@@ -152,7 +148,7 @@ class _MainAppHomeState extends State<MainAppHome> {
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  label: const Text("Firebase Students"),
+                  child: const Text("Go TO STUDENT LIST"),
                 ),
                 ElevatedButton(
                   onPressed: goToStudentAddPage,
@@ -165,18 +161,20 @@ class _MainAppHomeState extends State<MainAppHome> {
                   ),
                   child: const Text("Add Student"),
                 ),
-                OutlinedButton(
-                  onPressed: goToStudentListPage,
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: Colors.pink,
-                    side: const BorderSide(color: Colors.pink),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                  child: const Text("Local Student List"),
-                ),
               ],
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton.icon(
+              onPressed: goToFirebaseStudentListPage,
+              icon: const Icon(Icons.cloud),
+              style: ElevatedButton.styleFrom(
+                foregroundColor: Colors.white,
+                backgroundColor: Colors.pink,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              label: const Text("View Firebase Students (Live)"),
             ),
             const SizedBox(height: 20),
           ],
